@@ -1,1 +1,1 @@
-{"versao":"3.4","arquivo":"duduos-3.4.tar.gz","sha256":"22896e5d260d5bdc0d07167d1996a2b69306ff8f31eab5c00c53a8090d2f6f70","pacotes":["scrot","galculator","python3-gi-cairo","light-locker","pulseaudio-utils"],"novidades":"Desenho, fases no Trem do Dudu, alarme e gatinho."}
+{"versao": "3.5", "arquivo": "duduos-3.5.tar.gz", "sha256": "24e61ed5c7c63835a62cfac99196ccc391ce782481ae837f9ed0f07c69546433", "pacotes": ["scrot", "galculator", "python3-gi-cairo", "light-locker", "pulseaudio-utils"], "novidades": "Cachorrinho na tela."}
