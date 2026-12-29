@@ -1,0 +1,13 @@
+#!/bin/sh
+# Libera o Atualizar DuduOS no pendrive (que guarda as coisas na partição "writable")
+principal() {
+  [ "$(id -u)" = 0 ] || { echo "ERRO: use  sudo bash u"; exit 1; }
+  [ -e /dev/disk/by-label/writable ] || { echo "ERRO: não achei o pendrive do DuduOS."; exit 1; }
+  for f in "$RAIZ/usr/bin/duduos-atualizar" "$RAIZ/usr/sbin/duduos-atualizar-aplicar"; do
+    grep -q 'by-label/writable' "$f" ||
+      sed -i 's|"boot=casper" in open("/proc/cmdline").read()|("boot=casper" in open("/proc/cmdline").read() and not __import__("os").path.exists("/dev/disk/by-label/writable"))|' "$f"
+    grep -q 'by-label/writable' "$f" || { echo "ERRO: não consegui mudar o Atualizar."; exit 1; }
+  done
+  echo "PRONTO! O pendrive já pode atualizar."
+}
+principal
